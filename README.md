@@ -9,7 +9,7 @@ Personal macOS terminal and Git setup for Zsh, Ghostty, Starship, and Git.
 - **Ghostty** — Gruvbox Dark Hard, JetBrainsMono Nerd Font, translucent blurred background, persistent windows, clipboard selection, and leader-key shortcuts for tabs, splits, and navigation.
 - **Zsh** — useful history and completion settings, optional integrations for installed tools, Git and npm aliases, and `mkcd`, `extract`, and `port` helpers.
 - **Starship** — a compact prompt with directory, Git state, Node.js/Python versions, and long-command duration.
-- **Git** — LFS filters, main as the default branch, and personal identity settings.
+- **Git** — LFS filters, main as the default branch, and placeholder identity settings.
 - **Git ignore template** — common editor, build, dependency, and environment-file exclusions.
 
 ## Install
@@ -45,4 +45,4 @@ To use the template as your global ignore file:
 git config --global core.excludesfile ~/.gitignore_template
 ```
 
-The Git config contains a personal name and email; review `gitconfig/.gitconfig` before linking it on another machine.
+Replace the name and email placeholders in `gitconfig/.gitconfig` before linking it.
