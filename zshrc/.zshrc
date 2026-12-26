@@ -25,7 +25,9 @@ path=(
     $HOME/bin
     $HOME/.local/bin
     $HOME/.lmstudio/bin
+    $HOME/.opencode/bin
     /Library/PostgreSQL/17/bin
+    /opt/homebrew/opt/python@3.14/libexec/bin
     /opt/homebrew/bin
     /opt/homebrew/sbin
     /usr/local/bin
@@ -200,11 +202,7 @@ port() {
 }
 
 
-# ---------- 11. Theme & Prompt ----------
-export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
-
-
-# ---------- 12. External Tool Initialization ----------
+# ---------- 11. External Tool Initialization ----------
 if (( $+commands[starship] )); then
     eval "$(starship init zsh)"
 fi
@@ -236,4 +234,8 @@ fi
 
 if [[ -x "$HOME/.local/bin/mise" ]]; then
     eval "$("$HOME/.local/bin/mise" activate zsh)"
+fi
+
+if [[ -f "$HOME/.config/vite-plus/env" ]]; then
+    source "$HOME/.config/vite-plus/env"
 fi

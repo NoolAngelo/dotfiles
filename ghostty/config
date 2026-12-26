@@ -1,23 +1,51 @@
-font-feature = calt
-font-feature = liga
-font-size = 12
+# ---------------------------------------------------------------
+# Ghostty config
+# Reload with: cmd+s > r   |   Validate with: ghostty +validate-config
+# ---------------------------------------------------------------
 
+# --- Font ---
+font-family = "JetBrainsMono Nerd Font"
+font-size = 16
+
+# --- Theme & appearance ---
+# Verify the exact name with: ghostty +list-themes
 theme = "Gruvbox Dark Hard"
-cursor-style = "block"
 background-opacity = 0.90
+background-blur-radius = 20
 
+# --- Cursor ---
+cursor-style = bar
+cursor-style-blink = false
+
+# --- Window ---
+window-padding-balance = true
+window-save-state = "always"
+window-colorspace = "display-p3"
+macos-titlebar-style = "transparent"
+macos-option-as-alt = true
+
+# --- Mouse ---
 mouse-hide-while-typing = true
 mouse-scroll-multiplier = 2
 
-window-padding-balance = true
-window-save-state = "always"
-macos-titlebar-style = "transparent"
-window-colorspace = "display-p3"
+# --- Clipboard ---
+# Copies to the system clipboard on every selection.
+# Set to false if it overwrites things you meant to paste.
+copy-on-select = "clipboard"
 
-# keybindings
+# --- Shell integration ---
+# no-cursor keeps the shell from overriding your cursor style
+shell-integration-features = "sudo,title,no-cursor"
+
+# ---------------------------------------------------------------
+# Keybindings (leader: cmd+s, then the key)
+# ---------------------------------------------------------------
+
+# general
 keybind = cmd+s>r=reload_config
 keybind = cmd+s>x=close_surface
 keybind = cmd+s>n=new_window
+keybind = cmd+s>f=toggle_fullscreen
 
 # tabs
 keybind = cmd+s>c=new_tab
@@ -26,7 +54,7 @@ keybind = cmd+s>shift+h=previous_tab
 keybind = cmd+s>comma=move_tab:-1
 keybind = cmd+s>period=move_tab:1
 
-# quick tab switch
+# quick tab switch (cmd+1..9 also works by default)
 keybind = cmd+s>1=goto_tab:1
 keybind = cmd+s>2=goto_tab:2
 keybind = cmd+s>3=goto_tab:3
@@ -38,18 +66,11 @@ keybind = cmd+s>8=goto_tab:8
 keybind = cmd+s>9=goto_tab:9
 
 # splits (Ghostty-native, no tmux needed)
-keybind = cmd+s>\=new_split:right
-keybind = cmd+s>-=new_split:down
+keybind = cmd+s>backslash=new_split:right
+keybind = cmd+s>minus=new_split:down
+keybind = cmd+s>h=goto_split:left
 keybind = cmd+s>j=goto_split:bottom
 keybind = cmd+s>k=goto_split:top
-keybind = cmd+s>h=goto_split:left
 keybind = cmd+s>l=goto_split:right
 keybind = cmd+s>z=toggle_split_zoom
 keybind = cmd+s>e=equalize_splits
-
-# fullscreen toggle
-keybind = cmd+s>f=toggle_fullscreen
-
-# other
-copy-on-select = "clipboard"
-shell-integration-features = "sudo,title,no-cursor"
